@@ -117,6 +117,22 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* En móviles: Integrar en navbar */
+@media (max-width: 768px) {
+  .theme-toggle {
+    position: static;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .theme-toggle button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
 /* En PC: Mover theme toggle al navbar */
 @media (min-width: 769px) {
   .theme-toggle {

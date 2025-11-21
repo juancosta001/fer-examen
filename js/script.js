@@ -1,4 +1,22 @@
 // ===============================================
+// OPTIMIZACIÓN FINAL DE RENDIMIENTO
+// ===============================================
+
+// Configurar optimizaciones inmediatas
+(function() {
+  'use strict';
+  
+  // Optimizar scroll para mejor rendimiento
+  document.documentElement.style.scrollBehavior = 'smooth';
+  
+  // Optimizar rendering en dispositivos de baja potencia
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    // Reducir frecuencia de animaciones en móviles
+    document.documentElement.style.setProperty('--reduced-motion', '1');
+  }
+})();
+
+// ===============================================
 // TOGGLE THEME FUNCTIONALITY
 // ===============================================
 
@@ -13,10 +31,13 @@ function initializeTheme() {
   const themeToggleBtn = document.getElementById("theme-toggle-btn");
   const body = document.body;
   
-  // Función para aplicar tema localmente
+  // Función para aplicar tema localmente (optimizada)
   function applyTheme(theme) {
-    body.setAttribute('data-theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
+    // Usar requestAnimationFrame para optimizar cambios DOM
+    requestAnimationFrame(() => {
+      body.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+    });
     console.log('✅ [SCRIPT.JS] Tema aplicado:', theme);
   }
   

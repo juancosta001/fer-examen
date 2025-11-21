@@ -80,11 +80,104 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box; /* Optimización de renderizado */
+}
+
+/* ===============================================
+   OPTIMIZACIONES DE RENDIMIENTO FINALES
+   =============================================== */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: 'Dancing Script', cursive;
   transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased; /* Mejor renderizado de fuentes */
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed; /* Renderizado más rápido */
+}
+
+/* Optimizar imágenes para carga rápida */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: optimizeQuality;
+  backface-visibility: hidden; /* Optimización GPU */
+}
+
+/* Optimizar elementos con transform */
+.animate__animated,
+.theme-toggle button,
+.whatsapp-float,
+nav .menu-desplegable a:hover {
+  backface-visibility: hidden;
+  will-change: transform; /* Hint al navegador para optimización */
+}
+
+/* Optimizar carrusel para mejor rendimiento */
+#carrusel {
+  contain: layout style paint; /* Aislar reflows y repaints */
+}
+
+/* Optimizar elementos de navegación */
+nav {
+  contain: layout style;
+}
+
+/* ===============================================
+   OPTIMIZACIÓN DE ANIMACIONES PARA DISPOSITIVOS MÓVILES
+   =============================================== */
+@media screen and (max-width: 768px) {
+  /* Reduce motion para usuarios con preferencias de accesibilidad */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  /* Acelerar todas las transiciones en tablets y móviles */
+  * {
+    transition-duration: 0.2s !important;
+    animation-duration: 0.4s !important;
+  }
+  
+  /* Optimizar animaciones Animate.css */
+  .animate__animated {
+    animation-duration: 0.5s !important;
+    animation-fill-mode: both;
+  }
+  
+  /* Acelerar cambios de tema */
+  [data-theme] {
+    transition: all 0.15s ease !important;
+  }
+  
+  /* Optimizar hovers de servicios */
+  .container-servicios .item,
+  .container-servicios .item h3,
+  .container-servicios .item p {
+    transition: all 0.2s ease !important;
+  }
+  
+  /* Acelerar carrusel */
+  #carrusel * {
+    transition-duration: 0.2s !important;
+  }
+  
+  /* Desactivar efectos complejos en móviles */
+  .whatsapp-float:hover,
+  .theme-toggle button:hover {
+    transform: none !important;
+  }
+  
+  /* Optimizar scroll */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* ===============================================
@@ -563,6 +656,61 @@ a {
     overflow-x: hidden;
   }
   
+  /* ===============================================
+     OPTIMIZACIÓN DE ANIMACIONES PARA MÓVILES
+     =============================================== */
+  /* Acelerar todas las transiciones en móviles */
+  * {
+    transition-duration: 0.1s !important;
+    animation-duration: 0.2s !important;
+  }
+  
+  /* Simplificar animaciones complejas */
+  .animate__animated {
+    animation-duration: 0.3s !important;
+    animation-fill-mode: both !important;
+  }
+  
+  /* Optimizar transiciones de tema (ultra rápido) */
+  [data-theme] * {
+    transition: background-color 0.05s ease, color 0.05s ease, border-color 0.05s ease !important;
+  }
+  
+  /* Acelerar animaciones del carrusel */
+  #carrusel .carrusel * {
+    transition-duration: 0.1s !important;
+  }
+  
+  /* Acelerar desplegables y hovers */
+  .menu-desplegable,
+  .container-servicios .item,
+  .container-servicios .item h3,
+  .container-servicios .item p {
+    transition-duration: 0.1s !important;
+  }
+  
+  /* Desactivar efectos de hover complejos completamente */
+  .container-servicios .item:hover {
+    transform: none !important;
+  }
+  
+  .container-servicios .item:hover h3 {
+    transform: translateX(-30%) !important; /* Reducido aún más */
+    transition: all 0.1s ease !important;
+  }
+  
+  /* Desactivar animaciones de botones flotantes en móviles */
+  .whatsapp-float:hover,
+  .theme-toggle button:hover {
+    transform: none !important;
+    animation: none !important;
+  }
+  
+  /* Optimizar fuentes para móviles */
+  body {
+    text-rendering: optimizeSpeed !important;
+  }
+  
   /* Theme toggle for mobile */
   .theme-toggle {
     top: 120px;
@@ -572,6 +720,7 @@ a {
     width: 35px;
     height: 35px;
     font-size: 14px;
+    transition: all 0.1s ease !important; /* Acelerado */
   }
   
   .container-servicios .item {
